@@ -928,7 +928,8 @@ class CheckController extends Controller
         $transformer = $numberToWords->getNumberTransformer('en');
 
         $words = ucfirst($transformer->toWords($whole));
-        return "{$words} and {$decimal}/100";
+        $unit = $whole === 1 ? 'Dollar' : 'Dollars';
+        return "{$words} {$unit} and {$decimal}/100";
     }
 
     public function check()

@@ -158,9 +158,10 @@
         border: 1.5px solid var(--echeck-accent) !important;
         border-radius: 2px;
         background: #fff;
-        text-align: center;
+        text-align: left;
         font-weight: 700;
         font-size: 16px;
+        max-width: 200px;
     }
 
     /* Amount in words line */
