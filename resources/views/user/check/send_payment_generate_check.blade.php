@@ -994,7 +994,7 @@
                                         }
                                     }
                                 @endphp
-                                <span class="echeck-label text-end">Check No.</span>
+                                <span class="echeck-label text-start">Check No.</span>
                                 <div class="input-group">
                                     <span class="input-group-text bg-light text-black"
                                         style="pointer-events: none; border:1px solid;">EC</span>
@@ -1145,7 +1145,6 @@
                 <div class="row" style="margin-top: 18px">
                     <div class="col-sm-12 d-flex align-items-end gap-2">
                         <div class="echeck-words"><span id="c_amount_word"></span></div>
-                        <span class="echeck-label pb-1">Dollars</span>
                     </div>
                 </div>
 

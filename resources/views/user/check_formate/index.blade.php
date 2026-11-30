@@ -123,9 +123,6 @@
                         <td style="border-bottom: 1px solid {{ $line }}; padding: 4px 8px 6px 4px; font-size: 14px; font-weight: bold; vertical-align: bottom;">
                             {{ $data['amount_word'] }}
                         </td>
-                        <td style="width: 72px; font-size: 10px; letter-spacing: 0.12em; color: {{ $label }}; text-align: right; vertical-align: bottom; padding-bottom: 6px;">
-                            DOLLARS
-                        </td>
                     </tr>
                 </table>
             </td>
