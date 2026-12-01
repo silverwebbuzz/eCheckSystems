@@ -1786,6 +1786,31 @@ class CheckController extends Controller
         }
     }
 
+    /** Itemization grid of a Send check for the PDF; empty when the check has no grid. */
+    private function checkGridData($checkId): array
+    {
+        $grid_items = GridItem::select('Row', 'Value')->where('CheckID', $checkId)
+            ->groupBy('CheckID', 'Row', 'GridHistoryID', 'Value')
+            ->get();
+
+        if ($grid_items->isEmpty()) {
+            return [];
+        }
+
+        $rows = [];
+        foreach ($grid_items as $item) {
+            $rows[$item->Row][] = $item->Value;
+        }
+
+        $grid_history_ids = GridItem::where('CheckID', $checkId)->pluck('GridHistoryID')
+            ->unique()->toArray();
+
+        return [
+            'grid_items' => $rows,
+            'grid_headers' => GridHistory::whereIn('id', $grid_history_ids)->pluck('Title')->toArray(),
+        ];
+    }
+
     public function bulk_generate(Request $request)
     {
         $checks_ids = $request->check_ids;
@@ -1841,6 +1866,9 @@ class CheckController extends Controller
                             ];
                         }
                         $data['grid_items'] = $ItemsArr;
+                    } else {
+                        // Same fallback as single generate: the regular itemization grid
+                        $data = array_merge($data, $this->checkGridData($id));
                     }
                 }
                 
