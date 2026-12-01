@@ -307,6 +307,10 @@ class Helpers
     ];
   }
 
+  /**
+   * Keeps digits only. Never pads: a short number may be missing any digit, so adding a
+   * leading 0 could save (and print) the wrong bank's routing number.
+   */
   public static function normalizeRoutingNumber(?string $value): ?string
   {
     if ($value === null || trim($value) === '') {
@@ -318,17 +322,14 @@ class Helpers
       return null;
     }
 
-    if (strlen($digits) === 8) {
-      return str_pad($digits, 9, '0', STR_PAD_LEFT);
-    }
-
     return $digits;
   }
 
+  /** US routing numbers are always exactly 9 digits (a leading 0 is valid). */
   public static function routingNumberRules(bool $required = true): array
   {
     $rule = $required ? 'required' : 'nullable';
 
-    return [$rule, 'digits_between:8,9'];
+    return [$rule, 'digits:9'];
   }
 }
