@@ -64,13 +64,6 @@
         margin-top: 4px;
     }
 
-    .echeck-logo {
-        flex: 0 0 auto;
-        width: 110px;
-        height: auto;
-        margin-right: 10px;
-    }
-
     /* Inputs and selects on the check: underline only, like a printed line */
     .echeck-card .card-body > .row input.form-control,
     .echeck-card .card-body > .row select.form-control {
