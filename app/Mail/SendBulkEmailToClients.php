@@ -3,14 +3,14 @@
 namespace App\Mail;
 
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
 
-class SendBulkEmailToClients extends Mailable implements ShouldQueue
+// Not ShouldQueue on purpose: send() would queue it, and live has no queue worker.
+class SendBulkEmailToClients extends Mailable
 {
     use Queueable, SerializesModels;
 
