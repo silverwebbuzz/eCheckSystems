@@ -900,9 +900,10 @@ class CheckController extends Controller
         // Generate PDF from a view
         $pdf = PDF::loadView('user.check_formate.index', compact('data', 'send_check'))->setPaper('letter', 'portrait')
             // ->setPaper([0, 0, 1000, 1200])
-            // true = merge with config/dompdf.php. Without it laravel-dompdf v3 replaces ALL options,
-            // dropping 'chroot', so local images loaded via public_path() (signature, cut_here) are blocked.
-            ->setOptions(['dpi' => 150], true)
+            // true = merge with config/dompdf.php (keeps chroot and the MICR font directory).
+            // default_font must stay 'serif': the config default is the MICR font, and the check's
+            // date, payee and amounts fall back to the default font, so they would print as MICR.
+            ->setOptions(['dpi' => 150, 'default_font' => 'serif'], true)
             ->set_option('isHtml5ParserEnabled', true)
             ->set_option('isRemoteEnabled', true);
 
@@ -917,7 +918,11 @@ class CheckController extends Controller
         return $file_name;
     }
 
-    function numberToWords($number)
+    /**
+     * The printed check has its own "Dollars" label, so PDFs use the plain words ("One and 00/100").
+     * $withUnit = true is for the create/edit screens, which have no label ("One Dollar and 00/100").
+     */
+    function numberToWords($number, $withUnit = false)
     {
         $parts = explode('.', number_format($number, 2, '.', ''));
 
@@ -928,8 +933,11 @@ class CheckController extends Controller
         $transformer = $numberToWords->getNumberTransformer('en');
 
         $words = ucfirst($transformer->toWords($whole));
-        $unit = $whole === 1 ? 'Dollar' : 'Dollars';
-        return "{$words} {$unit} and {$decimal}/100";
+        if ($withUnit) {
+            $words .= $whole === 1 ? ' Dollar' : ' Dollars';
+        }
+
+        return "{$words} and {$decimal}/100";
     }
 
     public function check()
@@ -1121,7 +1129,7 @@ class CheckController extends Controller
     {
         $word = '';
         if (!empty($request->amount)) {
-            $word = $this->numberToWords($request->amount);
+            $word = $this->numberToWords($request->amount, true);
         }
         return response()->json(['success' => true, 'word' => $word]);
     }
