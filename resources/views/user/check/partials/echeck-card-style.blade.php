@@ -1,6 +1,6 @@
 {{--
     Check-look styling for the Create / Edit check screens (Send Payment + Receive Payment).
-    Matches the generated PDF design in user/check_formate/index.blade.php.
+    Online screens only. The printed check (user/check_formate/index.blade.php) has its own layout; do not sync them.
     Everything is scoped to `.echeck-card .card-body > .row` so the Add Payor / Add Payee
     modals that live inside the same card (and reuse some input IDs) keep their normal style.
 --}}
