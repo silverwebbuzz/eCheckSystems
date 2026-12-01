@@ -559,8 +559,6 @@
                             {{-- <label class="col-sm-12 col-form-label" for="account-name">Account Holder's Name:</label> --}}
                             <div class="col-sm-10">
                                 <div class="d-flex align-items-center gap-1">
-                                    <img src="https://echecksystems.com/wp-content/uploads/elementor/thumbs/echeck-systems-logo-r3qzixzultt1pr9mur1kl8ksvlbpbynxzcx5fso11c.png"
-                                        alt="eCheck Systems" class="echeck-logo">
                                     <select id="payor" name="payor" class="form-control">
                                         <option value="" selected>Select Pay From</option>
                                         @if(count($payors) > 0)
