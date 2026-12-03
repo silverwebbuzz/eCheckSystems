@@ -248,6 +248,18 @@
         color: var(--echeck-text);
     }
 
+    /* Account Number is type="number": hide the browser's up/down buttons (the field is read-only) */
+    .echeck-card .card-body > .row #account_number {
+        -moz-appearance: textfield;
+        appearance: textfield;
+    }
+
+    .echeck-card .card-body > .row #account_number::-webkit-inner-spin-button,
+    .echeck-card .card-body > .row #account_number::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
     .echeck-card .card-body > .row #verify_check_number::placeholder,
     .echeck-card .card-body > .row #routing_number::placeholder,
     .echeck-card .card-body > .row #account_number::placeholder {
