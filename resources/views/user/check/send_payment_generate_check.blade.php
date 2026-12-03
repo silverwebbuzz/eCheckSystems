@@ -1086,7 +1086,7 @@
     </script>
     <form action="{{ route('check.send_payment_check_generate') }}" method="POST" enctype="multipart/form-data">
         @csrf
-        <div class="card mb-6 echeck-card">
+        <div class="card mb-6 echeck-card echeck-card--send">
             <div class="card-header d-flex align-items-center justify-content-between mb-5">
                 <h5 class="mb-0">Create Send Payment Check</h5>
                 <div class="d-flex align-items-center">

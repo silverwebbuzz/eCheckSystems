@@ -3,6 +3,8 @@
     Online screens only. The printed check (user/check_formate/index.blade.php) has its own layout; do not sync them.
     Everything is scoped to `.echeck-card .card-body > .row` so the Add Payor / Add Payee
     modals that live inside the same card (and reuse some input IDs) keep their normal style.
+    Colors (Dec 2026, as per Lee): Receive check = grey paper, Send check (.echeck-card--send) = blue paper,
+    all text on the check black for readability / ADA contrast.
 --}}
 <style>
     @font-face {
@@ -16,12 +18,15 @@
     .echeck-card {
         --echeck-accent: #7367f0;
         --echeck-accent-dark: #6258cc;
-        --echeck-paper: #f9f9fe;
-        --echeck-band: #f4f3fe;
-        --echeck-label: #68757a;
-        --echeck-muted: #9aa6aa;
-        --echeck-text: #1d2a2e;
-        --echeck-line: #aeb9bd;
+        /* Receive check: grey paper */
+        --echeck-paper: #dedee4;
+        --echeck-band: #d1d1d9;
+        --echeck-band-border: #bfbfc9;
+        --echeck-label: #000;
+        --echeck-muted: #000;
+        --echeck-text: #000;
+        --echeck-line: #6e7378;
+        --echeck-sign-line: #4a4f53;
 
         background: var(--echeck-paper) !important;
         border: 1px solid #d3d8db;
@@ -29,6 +34,14 @@
         border-radius: 6px;
         box-shadow: 0 4px 14px rgba(29, 42, 46, 0.08);
         color: var(--echeck-text);
+    }
+
+    /* Send check: darker blue paper so it never looks like a Receive check */
+    .echeck-card.echeck-card--send {
+        --echeck-paper: #c3d5df;
+        --echeck-band: #b6c8dd;
+        --echeck-band-border: #a3b6c9;
+        --echeck-line: #5f7482;
     }
 
     .echeck-card .card-header {
@@ -70,10 +83,34 @@
         border: 0 !important;
         border-bottom: 1px solid var(--echeck-line) !important;
         border-radius: 0;
-        background: transparent;
+        background-color: transparent;
         box-shadow: none;
         padding-left: 4px;
         color: var(--echeck-text);
+    }
+
+    /* Placeholders ("Select Pay To", "Memo", "Routing Number"...) in black, not faint grey */
+    .echeck-card .card-body > .row .form-control::placeholder {
+        color: var(--echeck-text);
+        opacity: 1;
+    }
+
+    .echeck-card .card-body > .row .select2-container--default .select2-selection--single .select2-selection__placeholder {
+        color: var(--echeck-text);
+    }
+
+    .echeck-card .card-body > .row .select2-container--default .select2-selection--single .select2-selection__arrow b {
+        border-top-color: var(--echeck-text);
+    }
+
+    /* Plain selects (Select Signature) get a down arrow like Select Pay To, so it reads as a dropdown */
+    .echeck-card .card-body > .row select.form-control {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 8px center;
+        background-size: 16px 16px;
+        padding-right: 30px;
+        cursor: pointer;
     }
 
     .echeck-card .card-body > .row input.form-control:focus,
@@ -169,7 +206,7 @@
 
     /* Signature area */
     .echeck-sign-line {
-        border-bottom: 1px solid #7d8a8f;
+        border-bottom: 1px solid var(--echeck-sign-line);
         margin-top: 6px;
     }
 
@@ -182,7 +219,7 @@
     }
 
     .echeck-sign-not-required {
-        border-bottom: 1px solid #7d8a8f;
+        border-bottom: 1px solid var(--echeck-sign-line);
         font-size: 9px;
         line-height: 1.25;
         color: var(--echeck-label);
@@ -193,7 +230,7 @@
     /* MICR band at the bottom (check number / routing / account) */
     .echeck-card .card-body > .row:has(#verify_check_number) {
         background: var(--echeck-band);
-        border-top: 1px solid #dde3e5;
+        border-top: 1px solid var(--echeck-band-border);
         margin: 28px -28px 0 -28px !important;
         padding: 12px 28px;
         border-radius: 0 0 6px 6px;
@@ -208,7 +245,7 @@
         font-family: 'MICRCheckPrixa', 'DejaVu Sans Mono', monospace;
         font-size: 22px;
         letter-spacing: 0.08em;
-        color: #7d8a8f;
+        color: var(--echeck-text);
     }
 
     .echeck-card .card-body > .row #verify_check_number::placeholder,
